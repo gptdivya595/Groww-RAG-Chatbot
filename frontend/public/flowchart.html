@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAG Flowchart</title>
+    <style>
+      :root {
+        --bg: #f5f8f6;
+        --card: #ffffff;
+        --text: #183126;
+        --muted: #5e776b;
+        --line: #d7e6dc;
+        --green: #17834d;
+        --green-soft: #eaf7ef;
+        --amber: #fff4de;
+        --red: #fff0ee;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(180deg, #fbfdfb 0%, var(--bg) 100%);
+        color: var(--text);
+      }
+
+      .page {
+        width: 100%;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .board {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 24px;
+        box-shadow: 0 18px 40px rgba(20, 49, 37, 0.08);
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 2rem;
+      }
+
+      .subtitle {
+        margin: 0 0 20px;
+        color: var(--muted);
+        font-size: 1rem;
+      }
+
+      .flow-row {
+        display: grid;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 12px;
+        align-items: center;
+      }
+
+      .box {
+        min-height: 180px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 16px;
+        background: var(--card);
+      }
+
+      .box.green {
+        background: var(--green-soft);
+      }
+
+      .box.amber {
+        background: var(--amber);
+      }
+
+      .box.red {
+        background: var(--red);
+      }
+
+      .step {
+        display: inline-block;
+        margin-bottom: 10px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: rgba(23, 131, 77, 0.1);
+        color: var(--green);
+        font-size: 0.8rem;
+        font-weight: 700;
+      }
+
+      .box h2 {
+        margin: 0 0 8px;
+        font-size: 1.05rem;
+      }
+
+      .box p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.45;
+        font-size: 0.93rem;
+      }
+
+      .arrow {
+        text-align: center;
+        font-size: 1.7rem;
+        color: var(--green);
+        font-weight: 700;
+      }
+
+      .bottom {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .mini {
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 14px;
+        background: #fcfffd;
+      }
+
+      .mini h3 {
+        margin: 0 0 8px;
+        font-size: 1rem;
+      }
+
+      .mini p,
+      .mini ul {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.45;
+      }
+
+      .mini ul {
+        padding-left: 18px;
+      }
+
+      @media (max-width: 1200px) {
+        .flow-row {
+          grid-template-columns: 1fr;
+        }
+
+        .arrow {
+          transform: rotate(90deg);
+        }
+
+        .bottom {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="board">
+        <h1>How Our RAG Bot Works</h1>
+        <p class="subtitle">
+          Single-page flow for the Mutual Fund FAQ Bot. This version is facts-only, uses
+          official public sources, and is built as separate frontend and backend apps.
+        </p>
+
+        <div class="flow-row">
+          <div class="box green">
+            <span class="step">Step 1</span>
+            <h2>User asks a question</h2>
+            <p>
+              Example: expense ratio, exit load, minimum SIP, lock-in, benchmark,
+              riskometer, or statement download.
+            </p>
+          </div>
+
+          <div class="arrow">→</div>
+
+          <div class="box green">
+            <span class="step">Step 2</span>
+            <h2>Frontend sends it to backend</h2>
+            <p>
+              The Vite frontend calls the FastAPI backend through the chat API.
+            </p>
+          </div>
+
+          <div class="arrow">→</div>
+
+          <div class="box green">
+            <span class="step">Step 3</span>
+            <h2>Backend checks the intent</h2>
+            <p>
+              It detects scheme name, fact type, advice questions, performance questions,
+              and any PII-like input.
+            </p>
+          </div>
+
+          <div class="arrow">→</div>
+
+          <div class="box green">
+            <span class="step">Step 4</span>
+            <h2>Retriever finds the source</h2>
+            <p>
+              The app looks in the official source corpus for the best matching scheme fact
+              or service page.
+            </p>
+          </div>
+        </div>
+
+        <div class="flow-row" style="margin-top: 12px;">
+          <div class="box green">
+            <span class="step">Step 5</span>
+            <h2>Answer is prepared</h2>
+            <p>
+              The bot returns a short factual answer with one official source link and a
+              last-updated note.
+            </p>
+          </div>
+
+          <div class="arrow">→</div>
+
+          <div class="box amber">
+            <span class="step">If Out of Scope</span>
+            <h2>Ask user to narrow it</h2>
+            <p>
+              If the scheme name is missing, the bot asks for one of the supported schemes.
+            </p>
+          </div>
+
+          <div class="arrow">→</div>
+
+          <div class="box red">
+            <span class="step">If Unsafe</span>
+            <h2>Refuse politely</h2>
+            <p>
+              The bot refuses buy/sell advice, return comparisons, and PAN, Aadhaar, OTP,
+              folio, phone, or email sharing.
+            </p>
+          </div>
+
+          <div class="arrow">→</div>
+
+          <div class="box green">
+            <span class="step">Final Output</span>
+            <h2>User sees response</h2>
+            <p>
+              The answer appears in the UI with a clear citation and facts-only wording.
+            </p>
+          </div>
+        </div>
+
+        <div class="bottom">
+          <div class="mini">
+            <h3>How We Developed It</h3>
+            <ul>
+              <li>Scoped one AMC and three HDFC schemes</li>
+              <li>Collected official HDFC, AMFI, and SEBI pages</li>
+              <li>Built a structured corpus JSON and source list</li>
+              <li>Added safe routing and refusal logic</li>
+            </ul>
+          </div>
+
+          <div class="mini">
+            <h3>How It Is Built</h3>
+            <ul>
+              <li>Frontend: Vite + React</li>
+              <li>Backend: FastAPI</li>
+              <li>Data: local corpus of official sources</li>
+              <li>Deploy: Vercel for frontend, Render for backend</li>
+            </ul>
+          </div>
+
+          <div class="mini">
+            <h3>Current Scope</h3>
+            <ul>
+              <li>HDFC Large Cap Fund</li>
+              <li>HDFC Flexi Cap Fund</li>
+              <li>HDFC ELSS Tax Saver</li>
+              <li>Facts only, no investment advice</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

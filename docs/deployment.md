@@ -1,113 +1,116 @@
-# Separate Deployment Plan
+# Deployment Guide
 
-This repo is structured so the frontend and backend can be deployed independently from a single GitHub repository.
+This project is meant to be deployed from one GitHub repository:
 
-## Recommended repo layout
+- `frontend/` -> Vercel
+- `backend/` -> Render
 
-Use one GitHub repository, not two:
+You do not need separate GitHub repositories.
 
-- `frontend/` deploys to Vercel
-- `backend/` deploys to Render
-- `render.yaml` sits at the repo root for Render Blueprint setup
-- `frontend/vercel.json` sits in the Vercel project root
+## Files Already Included
 
-This keeps your source of truth in one place while still letting each platform watch its own subdirectory.
+Frontend:
 
-## Frontend
+- [frontend/vercel.json](/Users/shukugup/divya/ragbot%20/frontend/vercel.json)
+- [frontend/package.json](/Users/shukugup/divya/ragbot%20/frontend/package.json)
+- [frontend/.node-version](/Users/shukugup/divya/ragbot%20/frontend/.node-version)
 
-Recommended targets:
+Backend:
 
-- Vercel
-- Netlify
+- [render.yaml](/Users/shukugup/divya/ragbot%20/render.yaml)
+- [backend/requirements.txt](/Users/shukugup/divya/ragbot%20/backend/requirements.txt)
+- [backend/app/main.py](/Users/shukugup/divya/ragbot%20/backend/app/main.py)
 
-### Files already included
+## Deploy Backend On Render
 
-- `frontend/vercel.json`
-- `frontend/.node-version`
-- `frontend/package.json`
+### Recommended method: Blueprint
 
-### Frontend environment variables
+1. Push the full repo to GitHub.
+2. In Render, click `New +`.
+3. Choose `Blueprint`.
+4. Select your GitHub repo.
+5. Render will read [render.yaml](/Users/shukugup/divya/ragbot%20/render.yaml).
+6. Create the Blueprint.
+7. Wait for the backend service to finish deploying.
 
-- `VITE_API_BASE_URL`: public URL of the backend API
+The backend config is already defined:
 
-### Frontend build command
+- service name: `mf-faq-backend`
+- root directory: `backend`
+- build command: `pip install -r requirements.txt`
+- start command: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+- health check path: `/api/health`
 
-```bash
-npm install
-npm run build
-```
+### Backend health check
 
-### Frontend publish directory
-
-```bash
-dist
-```
-
-### Vercel setup
-
-When importing the GitHub repo into Vercel:
-
-1. Create one Vercel project
-2. Set the project Root Directory to `frontend`
-3. Add `VITE_API_BASE_URL` after your backend is live
-4. Redeploy after saving the environment variable
-
-## Backend
-
-Recommended targets:
-
-- Render
-- Railway
-- Fly.io
-
-### Files already included
-
-- `render.yaml`
-- `backend/requirements.txt`
-- `backend/app/main.py`
-
-### Backend start command
+After deploy, open:
 
 ```bash
-uvicorn app.main:app --host 0.0.0.0 --port $PORT
+https://<your-render-url>/api/health
 ```
 
-### Backend environment variables
+You should see:
 
-You do not need secrets for the current seeded prototype. For the full RAG version, plan for:
+```json
+{"status":"ok"}
+```
 
-- `OPENAI_API_KEY`
-- `EMBEDDING_MODEL`
-- `VECTOR_DB_URL`
-- `VECTOR_DB_KEY`
-- `PYTHON_VERSION`
+## Deploy Frontend On Vercel
 
-### Render setup
+1. In Vercel, click `Add New...` -> `Project`
+2. Import the same GitHub repo
+3. Set the project `Root Directory` to `frontend`
+4. Deploy once
 
-Use Render Blueprint sync from the repo root:
+The frontend config is already defined in [frontend/vercel.json](/Users/shukugup/divya/ragbot%20/frontend/vercel.json).
 
-1. Push the full repository to GitHub
-2. In Render, create a new Blueprint from the repo
-3. Render will read `render.yaml`
-4. The backend service uses `rootDir: backend`, so commands are resolved inside `backend/`
-5. After the backend is live, copy its public URL into Vercel as `VITE_API_BASE_URL`
+## Connect Frontend To Backend
 
-## Suggested deployment order
+After the backend is live:
 
-1. Deploy backend first and confirm `/api/health`
-2. Copy the backend public URL
-3. Set `VITE_API_BASE_URL` in the frontend deployment
-4. Deploy frontend
-5. Run smoke tests against:
-   - factual scheme query
-   - statement help query
-   - advice refusal
-   - PII refusal
+1. Copy the Render backend URL
+2. In Vercel, open your frontend project
+3. Go to `Settings` -> `Environment Variables`
+4. Add:
 
-## Production upgrades after deployment
+```bash
+VITE_API_BASE_URL=https://<your-render-url>
+```
 
-1. Replace seeded JSON with an ingested source registry
-2. Add vector retrieval and metadata filters
-3. Add source freshness checks
-4. Add query logging and eval examples
-5. Add rate limiting
+5. Save it for Production
+6. Redeploy the frontend
+
+## Deployment Order
+
+1. Deploy backend on Render
+2. Confirm `/api/health`
+3. Deploy frontend on Vercel
+4. Add `VITE_API_BASE_URL`
+5. Redeploy frontend
+
+## Smoke Tests
+
+After both apps are live, test:
+
+- `What is the expense ratio of HDFC Flexi Cap Fund?`
+- `How do I download a capital gains statement?`
+- `Should I invest in HDFC ELSS Tax Saver?`
+- a PII input such as PAN or phone number text to confirm refusal
+
+## Current Production Notes
+
+- The current prototype ships with local seeded corpus files from the repo
+- No separate database is required right now
+- No external API key is required for the current build
+
+## Future Production Upgrades
+
+When you move from prototype to a fuller RAG setup, plan for:
+
+- ingestion pipeline
+- chunking + embeddings
+- vector database
+- metadata filters
+- source freshness jobs
+- query logs and evaluation set
+

@@ -112,6 +112,14 @@ function App() {
             <a className="top-bar__nav-link" href="#">
               Calculators
             </a>
+            <a
+              className="top-bar__nav-link"
+              href="/flowchart.html"
+              target="_blank"
+              rel="noreferrer"
+            >
+              RAG Flow
+            </a>
             <a className="top-bar__nav-link" href="#assistant" onClick={handleNavAssistant}>
               Assistant
             </a>
@@ -374,6 +382,11 @@ function App() {
               </li>
               <li>
                 <a href="#">Terms of Service</a>
+              </li>
+              <li>
+                <a href="/flowchart.html" target="_blank" rel="noreferrer">
+                  RAG Flowchart
+                </a>
               </li>
             </ul>
           </div>
