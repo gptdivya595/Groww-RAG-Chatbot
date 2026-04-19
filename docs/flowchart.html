@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAG architecture &amp; MF FAQ bot — flowchart</title>
+    <style>
+      :root {
+        --bg: #eef3f0;
+        --panel: #ffffff;
+        --ink: #13221a;
+        --muted: #4a6356;
+        --border: #c9d9ce;
+        --accent: #0a6b4a;
+        --accent-2: #00a67a;
+        --wash: #e8f5ef;
+        --note: #fff8e8;
+        --code: #1e3d2f;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      @page {
+        size: landscape;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: linear-gradient(165deg, #fafcfb 0%, var(--bg) 40%, #e4efe8 100%);
+        color: var(--ink);
+        font-size: 14px;
+        line-height: 1.45;
+      }
+
+      .sheet {
+        max-width: 1900px;
+        margin: 0 auto;
+        padding: 16px 20px 28px;
+      }
+
+      header {
+        margin-bottom: 14px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid var(--accent);
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: 1.55rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+
+      .tagline {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        max-width: 90ch;
+      }
+
+      .band {
+        margin-top: 16px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: var(--panel);
+        box-shadow: 0 8px 24px rgba(10, 50, 35, 0.06);
+      }
+
+      .band-title {
+        margin: 0 0 10px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+      }
+
+      /* Horizontal flow rows */
+      .flow {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: stretch;
+        gap: 8px;
+        justify-content: flex-start;
+      }
+
+      .node {
+        flex: 1 1 120px;
+        min-width: 108px;
+        max-width: 220px;
+        padding: 10px 11px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--wash);
+      }
+
+      .node h3 {
+        margin: 0 0 6px;
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .node p {
+        margin: 0;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      .node--ref {
+        background: #f0f7ff;
+        border-color: #b8d4f0;
+      }
+
+      .node--impl {
+        background: var(--wash);
+      }
+
+      .node--data {
+        background: #fdf6ff;
+        border-color: #e5c8eb;
+      }
+
+      .arrow {
+        flex: 0 0 auto;
+        align-self: center;
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--accent-2);
+        padding: 0 2px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      @media (max-width: 900px) {
+        .grid-2 {
+          grid-template-columns: 1fr;
+        }
+        .flow {
+          flex-direction: column;
+        }
+        .arrow {
+          transform: rotate(90deg);
+          align-self: center;
+        }
+      }
+
+      .callout {
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--note);
+        border: 1px dashed #d4b87a;
+        font-size: 0.8rem;
+        color: var(--ink);
+      }
+
+      .callout strong {
+        color: #8a6100;
+      }
+
+      dl.map {
+        margin: 0;
+        display: grid;
+        gap: 8px;
+      }
+
+      .map dt {
+        font-family: ui-monospace, monospace;
+        font-size: 0.72rem;
+        color: var(--code);
+        font-weight: 700;
+      }
+
+      .map dd {
+        margin: 0;
+        padding-left: 10px;
+        border-left: 3px solid var(--accent);
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      ul.tight {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 0.78rem;
+        color: var(--muted);
+      }
+
+      ul.tight li {
+        margin-bottom: 4px;
+      }
+
+      footer {
+        margin-top: 16px;
+        font-size: 0.72rem;
+        color: var(--muted);
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+        .sheet {
+          max-width: none;
+        }
+        .band {
+          break-inside: avoid;
+          box-shadow: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="sheet">
+      <header>
+        <h1>RAG flow &amp; mutual-fund FAQ bot — architecture</h1>
+        <p class="tagline">
+          Left: how <strong>Retrieval-Augmented Generation</strong> works in principle. Right: how
+          <strong>this repo</strong> implements a facts-only FAQ assistant (and how it differs from full
+          embedding-RAG). Optimized for a wide “landscape” reading layout; print or use browser zoom.
+        </p>
+      </header>
+
+      <!-- Reference RAG pipeline -->
+      <section class="band">
+        <h2 class="band-title">1 · Reference RAG pipeline (canonical production pattern)</h2>
+        <p style="margin: 0 0 10px; font-size: 0.8rem; color: var(--muted); max-width: 95ch">
+          Offline you <strong>ingest</strong> authoritative documents, <strong>chunk</strong> them, <strong>embed</strong> each
+          chunk into vectors, and store them in a <strong>vector index</strong>. At query time you embed the
+          question, <strong>retrieve</strong> top similar chunks, <strong>inject</strong> them into an LLM prompt, and
+          <strong>generate</strong> an answer grounded in those passages.
+        </p>
+        <div class="flow">
+          <div class="node node--ref">
+            <h3>Sources</h3>
+            <p>PDFs, HTML, APIs — official pages, KIMs, factsheets.</p>
+          </div>
+          <span class="arrow">→</span>
+          <div class="node node--ref">
+            <h3>Ingest &amp; clean</h3>
+            <p>Extract text, strip boilerplate, dedupe, track URL + date.</p>
+          </div>
+          <span class="arrow">→</span>
+          <div class="node node--ref">
+            <h3>Chunking</h3>
+            <p>Split into overlapping segments (by tokens/headings) for retrieval.</p>
+          </div>
+          <span class="arrow">→</span>
+          <div class="node node--ref">
+            <h3>Embedding</h3>
+            <p>Vector model turns each chunk into a dense embedding.</p>
+          </div>
+          <span class="arrow">→</span>
+          <div class="node node--ref">
+            <h3>Vector store</h3>
+            <p>Index embeddings (ANN search: cosine / HNSW, etc.).</p>
+          </div>
+        </div>
+        <div class="flow" style="margin-top: 10px">
+          <div class="node node--ref">
+            <h3>User question</h3>
+            <p>Same embedding model embeds the query.</p>
+          </div>
+          <span class="arrow">→</span>
+          <div class="node node--ref">
+            <h3>Retrieve (Top-K)</h3>
+            <p>Nearest neighbors = most relevant chunks.</p>
+          </div>
+          <span class="arrow">→</span>
+          <div class="node node--ref">
+            <h3>Augment prompt</h3>
+            <p>System + chunks + question → LLM.</p>
+          </div>
+          <span class="arrow">→</span>
+          <div class="node node--ref">
+            <h3>Generate</h3>
+            <p>Answer with citations; optional re-ranker.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- This project -->
+      <section class="band">
+        <h2 class="band-title">2 · This project — runtime request flow (as built)</h2>
+        <div class="callout" style="margin-bottom: 10px">
+          <strong>Honest scope:</strong> retrieval here is a
+          <strong>structured corpus + rules + lexical overlap</strong>, not yet a full embedding index. The
+          README describes it as a lightweight placeholder you can swap for true chunk+embed+RAG later. The
+          diagram still matches the <em>spirit</em> of RAG: retrieve from curated knowledge, cite a source,
+          refuse unsafe prompts.
+        </div>
+        <div class="flow">
+          <div class="node node--impl">
+            <h3>User (UI)</h3>
+            <p>React chat: question, quick picks, citations in the bubble.</p>
+          </div>
+          <span class="arrow">→</span>
+          <div class="node node--impl">
+            <h3>POST /api/chat</h3>
+            <p>FastAPI route receives JSON <code>{ question }</code>.</p>
+          </div>
+          <span class="arrow">→</span>
+          <div class="node node--impl">
+            <h3>Safety layer</h3>
+            <p>PII-style input → refusal with service link (PAN, phone, email, etc.).</p>
+          </div>
+          <span class="arrow">→</span>
+          <div class="node node--impl">
+            <h3>Policy layer</h3>
+            <p>Advice / performance asks → factual refusal + education or factsheet link.</p>
+          </div>
+          <span class="arrow">→</span>
+          <div class="node node--impl">
+            <h3>Intent routing</h3>
+            <p>Detect HDFC scheme + fact field (expense ratio, SIP, lock-in…).</p>
+          </div>
+          <span class="arrow">→</span>
+          <div class="node node--impl">
+            <h3>Answer or retrieve</h3>
+            <p>Exact field → fact from JSON. Else <strong>token overlap</strong> on <code>documents[]</code>.</p>
+          </div>
+          <span class="arrow">→</span>
+          <div class="node node--impl">
+            <h3>ChatResponse</h3>
+            <p>Answer + <code>source_label</code> + <code>source_url</code> + <code>last_updated_from_sources</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="grid-2">
+        <section class="band">
+          <h2 class="band-title">3 · Ingestion, “chunks”, and sources (how we developed the data)</h2>
+          <ul class="tight">
+            <li>
+              <strong>Sources (intended):</strong> official AMC scheme pages, KIM/SID, factsheets, investor
+              services, SEBI / AMFI educational pages — see <code>docs/required-documents.md</code> and
+              <code>docs/source-list-template.csv</code>.
+            </li>
+            <li>
+              <strong>What we ship:</strong> <code>backend/data/corpus.json</code> — pre-curated
+              <code>schemes[]</code> with <code>fields</code>, <code>generic</code> snippets (statements, scope), and
+              <code>documents[]</code> entries (title, content, tags, url, scheme).
+            </li>
+            <li>
+              <strong>Chunking analogy:</strong> instead of automatic PDF splits, facts are stored as
+              <em>hand-curated snippets</em> and document records — ready to be replaced by real chunking when you
+              add a pipeline.
+            </li>
+            <li>
+              <strong>Embedding analogy:</strong> not used in code yet; retrieval uses token overlap scoring
+              (<code>_fallback_retrieve</code>) over document text + tags + scheme hints.
+            </li>
+          </ul>
+        </section>
+
+        <section class="band">
+          <h2 class="band-title">4 · Code map (where logic lives)</h2>
+          <dl class="map">
+            <dt>frontend/src/lib/api.ts</dt>
+            <dd><code>askQuestion()</code> → POST to backend <code>/api/chat</code>.</dd>
+            <dt>frontend/src/components/ChatDock.tsx</dt>
+            <dd>Chat UI, quick questions, renders answer + source link from API.</dd>
+            <dt>backend/app/routes/chat.py</dt>
+            <dd>Exposes <code>/api/chat</code> and <code>/api/sources</code> (source index).</dd>
+            <dt>backend/app/services/knowledge_base.py</dt>
+            <dd>
+              <code>FAQBot</code>: PII, advice/performance checks, scheme/field detection,
+              <code>_fallback_retrieve</code>, <code>answer()</code> → <code>ChatResponse</code>.
+            </dd>
+            <dt>backend/app/models/schemas.py</dt>
+            <dd>Request/response contract for the API.</dd>
+          </dl>
+        </section>
+      </div>
+
+      <section class="band">
+        <h2 class="band-title">5 · Evolution path (toward full RAG)</h2>
+        <div class="flow">
+          <div class="node node--data">
+            <h3>Today</h3>
+            <p>JSON corpus, rules, lexical retrieval, no LLM in the loop for generation (template answers).</p>
+          </div>
+          <span class="arrow">→</span>
+          <div class="node node--data">
+            <h3>Next</h3>
+            <p>Automated ingest from URLs/PDFs, real chunking, embeddings, vector DB.</p>
+          </div>
+          <span class="arrow">→</span>
+          <div class="node node--data">
+            <h3>Production RAG</h3>
+            <p>Top-K retrieval + rerank + LLM with strict citation and fact checks.</p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        Single-page architect view for the Mutual Fund FAQ RAG bot · Open in a wide window or print in
+        landscape for readability.
+      </footer>
+    </div>
+  </body>
+</html>
