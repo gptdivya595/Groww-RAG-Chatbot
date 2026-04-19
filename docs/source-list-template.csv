@@ -1,0 +1,12 @@
+source_type,amc,scheme_name,document_type,url,fact_types,last_checked_at,status
+scheme_page,HDFC Mutual Fund,HDFC Large Cap Fund,scheme_page,https://www.hdfcfund.com/explore/mutual-funds/hdfc-large-cap-fund/direct,"expense_ratio|exit_load|minimum_sip|lock_in|riskometer|benchmark",,seeded
+scheme_page,HDFC Mutual Fund,HDFC Flexi Cap Fund,scheme_page,https://www.hdfcfund.com/explore/mutual-funds/hdfc-flexi-cap-fund/direct,"expense_ratio|exit_load|minimum_sip|lock_in|riskometer|benchmark",,seeded
+scheme_page,HDFC Mutual Fund,HDFC ELSS Tax Saver,scheme_page,https://www.hdfcfund.com/explore/mutual-funds/hdfc-elss-tax-saver/direct,"expense_ratio|exit_load|minimum_sip|lock_in|riskometer|benchmark",,seeded
+service_page,HDFC Mutual Fund,,statement_help,https://www.hdfcfund.com/services/additional-info/request-statement,"statement_download|capital_gains_statement|cas",,seeded
+service_page,HDFC Mutual Fund,,faq_page,https://www.hdfcfund.com/services/faqs/consolidated-account-statement,"cas",,seeded
+service_page,HDFC Mutual Fund,,service_hub,https://www.hdfcfund.com/investor-services,"investor_services",,seeded
+service_page,HDFC Mutual Fund,,forms_page,https://www.hdfcfund.com/services/forms,"forms",,seeded
+service_page,HDFC Mutual Fund,,education_page,https://www.hdfcfund.com/learners-corner/beginner/how-get-capital-gain-statement-mutual-fund-schemes-india,"capital_gains_statement",,optional
+regulatory,SEBI,,education_page,https://investor.sebi.gov.in/riskometer.html,"riskometer",,seeded
+regulatory,SEBI,,education_page,https://investor.sebi.gov.in/understanding_mf.html,"mutual_fund_basics",,recommended
+

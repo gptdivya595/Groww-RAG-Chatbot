@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RagChat - Your Mutual Fund Assistant</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#0d1c2f",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "surface-container-high": "#e6e8ea",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "inverse-on-surface": "#eff1f3",
+                        "secondary": "#565e74",
+                        "tertiary-container": "#aab8d0",
+                        "inverse-primary": "#2fe0aa",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed": "#dae2fd",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "on-secondary-container": "#5c647a",
+                        "tertiary-fixed-dim": "#b9c7e0",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-primary-fixed": "#002116",
+                        "tertiary": "#515f74",
+                        "on-secondary-fixed": "#131b2e",
+                        "primary-fixed": "#59fdc5",
+                        "on-surface-variant": "#3c4a43",
+                        "primary-fixed-dim": "#2fe0aa",
+                        "tertiary-fixed": "#d5e3fd",
+                        "surface-container-low": "#f2f4f6",
+                        "on-surface": "#191c1e",
+                        "on-error": "#ffffff",
+                        "surface-container": "#eceef0",
+                        "on-tertiary": "#ffffff",
+                        "background": "#f7f9fb",
+                        "surface-dim": "#d8dadc",
+                        "on-primary-fixed-variant": "#00513b",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-background": "#191c1e",
+                        "on-primary-container": "#00533c",
+                        "on-tertiary-container": "#3b495d",
+                        "error-container": "#ffdad6",
+                        "primary-container": "#00d09c",
+                        "surface-tint": "#006c4f",
+                        "on-tertiary-fixed-variant": "#3a485c",
+                        "secondary-container": "#dae2fd",
+                        "outline-variant": "#bacac1",
+                        "outline": "#6b7b72",
+                        "inverse-surface": "#2d3133",
+                        "surface-container-highest": "#e0e3e5",
+                        "surface-variant": "#e0e3e5",
+                        "primary": "#006c4f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-gradient {
+            background: linear-gradient(135deg, #006c4f 0%, #00d09c 100%);
+        }
+        .chat-container {
+            height: calc(100vh - 180px);
+        }
+        body {
+            background-color: #f7f9fb;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-body text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50 dark:bg-slate-900 shadow-none flex items-center justify-between px-6 py-4 w-full">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center overflow-hidden">
+<img alt="Groww Logo" class="w-full h-full object-cover" data-alt="Minimalist geometric logo with a green circle and white G symbol on a clean studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsz1J4v9NTGqvmvaGBJDbZrYo9i3TODdXyECJdEX148ZjfPYy4tyzERku6F12FXXerp6fdSKa0h5XPfBfeYK0Y149_CrJcQCmq6PzTOxMkv9VwhbibPjBAZLMLSOvoc7sHe4_FI4O8W9Od0V4SO41SVfmhzWo0PGa9iMVjmdVdYkZQppzzEvO_IwNqKeIiV8ea_giBil9FrQNsvu1ZskjSZ_DONQJGdMKmW9BpzM9g-DRHi3-bnJvGbBmPGg16tQKDIk_eyM4VPcjL"/>
+</div>
+<h1 class="text-xl font-extrabold text-[#006c4f] dark:text-[#00D09C] font-['Manrope'] tracking-tight">RagChat</h1>
+</div>
+<button class="text-slate-500 hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined">history</span>
+</button>
+</header>
+<!-- Main Content Canvas -->
+<main class="pt-24 pb-32 px-4 md:px-8 max-w-4xl mx-auto min-h-screen">
+<!-- Welcome Hero -->
+<section class="mb-12 text-center">
+<h2 class="text-4xl md:text-5xl font-headline font-extrabold tracking-tight text-primary mb-4">Hello there.</h2>
+<p class="text-lg text-on-surface-variant font-medium">I'm your curated assistant for everything Mutual Funds. How can I help you navigate your wealth today?</p>
+</section>
+<!-- Example Questions Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-12">
+<button class="group p-6 bg-surface-container-lowest rounded-xl text-left transition-all duration-300 hover:shadow-[0_12px_32px_-4px_rgba(25,28,30,0.06)] active:scale-95">
+<span class="material-symbols-outlined text-primary mb-3">analytics</span>
+<p class="font-headline font-bold text-on-surface leading-snug">What is the expense ratio of the Flexi Cap Fund?</p>
+</button>
+<button class="group p-6 bg-surface-container-lowest rounded-xl text-left transition-all duration-300 hover:shadow-[0_12px_32px_-4px_rgba(25,28,30,0.06)] active:scale-95">
+<span class="material-symbols-outlined text-primary mb-3">description</span>
+<p class="font-headline font-bold text-on-surface leading-snug">How do I download my capital-gains statement?</p>
+</button>
+<button class="group p-6 bg-surface-container-lowest rounded-xl text-left transition-all duration-300 hover:shadow-[0_12px_32px_-4px_rgba(25,28,30,0.06)] active:scale-95">
+<span class="material-symbols-outlined text-primary mb-3">lock_clock</span>
+<p class="font-headline font-bold text-on-surface leading-snug">What is the lock-in period for ELSS?</p>
+</button>
+</section>
+<!-- Chat Window / Sample Response -->
+<section class="space-y-6 mb-24">
+<!-- User Prompt (Simulated) -->
+<div class="flex justify-end">
+<div class="bg-surface-container-high px-6 py-4 rounded-2xl max-w-[80%]">
+<p class="text-on-surface-variant text-sm md:text-base">What is the expense ratio of the Groww Flexi Cap Fund?</p>
+</div>
+</div>
+<!-- Assistant Response -->
+<div class="flex justify-start items-start gap-4">
+<div class="w-8 h-8 rounded-full editorial-gradient flex-shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-[0_12px_32px_-4px_rgba(25,28,30,0.06)] max-w-[90%] md:max-w-[80%] border border-white">
+<p class="text-on-surface text-lg leading-relaxed mb-4">
+                        The expense ratio for the Groww Flexi Cap Fund (Direct) is <span class="font-bold text-primary">0.44%</span>.
+                    </p>
+<div class="flex items-center gap-2 pt-4 border-t border-surface-container">
+<span class="material-symbols-outlined text-on-surface-variant text-sm">link</span>
+<span class="text-xs text-on-surface-variant font-medium uppercase tracking-wider">Source:</span>
+<a class="text-primary font-bold text-xs hover:underline transition-all" href="https://groww.in/mutual-funds/groww-flexi-cap-fund-direct-growth">Official Factsheet</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="relative w-full mb-24 flex flex-col items-center justify-center px-8 text-center opacity-60">
+<p class="font-['Inter'] text-[10px] leading-tight text-slate-400 mb-2 uppercase tracking-[0.1em]">Facts-only. No investment advice.</p>
+<div class="flex gap-4">
+<a class="font-['Inter'] text-[10px] text-slate-400 hover:text-slate-600" href="#">Terms</a>
+<a class="font-['Inter'] text-[10px] text-slate-400 hover:text-slate-600" href="#">Privacy</a>
+</div>
+</footer>
+</main>
+<!-- Bottom Interaction Bar -->
+<div class="fixed bottom-24 left-0 w-full px-4 md:px-8 z-40 pointer-events-none">
+<div class="max-w-4xl mx-auto pointer-events-auto">
+<div class="relative group">
+<input class="w-full bg-surface-container-high border-none rounded-xl px-6 py-5 pr-16 text-on-surface placeholder:text-on-surface-variant focus:ring-0 focus:bg-surface-container-lowest transition-all shadow-lg shadow-on-surface/5" placeholder="Ask RagChat about mutual funds..." type="text"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 editorial-gradient text-white rounded-lg flex items-center justify-center hover:brightness-110 active:scale-90 transition-all">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center pt-3 pb-8 px-4 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl rounded-t-3xl border-t border-slate-100 dark:border-slate-800 shadow-[0_-12px_32px_-4px_rgba(25,28,30,0.06)]">
+<a class="flex flex-col items-center justify-center text-[#006c4f] dark:text-[#00D09C] font-bold transition-colors" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span class="font-['Inter'] text-[10px] font-medium mt-1">Chat</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#00D09C] transition-colors" href="#">
+<span class="material-symbols-outlined">trending_up</span>
+<span class="font-['Inter'] text-[10px] font-medium mt-1">Invest</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-[#00D09C] transition-colors" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-['Inter'] text-[10px] font-medium mt-1">Profile</span>
+</a>
+</nav>
+</body></html>
